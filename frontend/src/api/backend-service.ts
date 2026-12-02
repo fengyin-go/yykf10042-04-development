@@ -38,10 +38,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
-): Promise<ActionResult> {
+  params: Record<string, unknown> = {},
+): Promise<ActionResult & { entry?: EntryRow & Record<string, unknown> }> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, params }),
   })
   return await response.json()
 }

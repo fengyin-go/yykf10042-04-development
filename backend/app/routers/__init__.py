@@ -1,6 +1,5 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
+"""业务路由汇总：通用资源路由 + 出航天气核验专用路由。"""
+from app.routers import departure, resource
 
-from app.routers import resource
-
-ROUTERS = [resource]
+# 专用路由包含 /api/departure/... 等固定路径，先注册以避免被 /api/{module}/{entry_id} 抢先匹配。
+ROUTERS = [departure, resource]
